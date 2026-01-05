@@ -1,0 +1,173 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Módulo predeterminado",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "tags": [],
+  "paths": {
+    "/libros": {
+      "post": {
+        "summary": "crear libro",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "isbn": "978-3-16-148410-0",
+                "titulo": "Cien Años de Soledad",
+                "autor": "Gabriel Garcia Marquez",
+                "anioPublicacion": 1967,
+                "disponible": true
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "id": 1,
+                  "isbn": "978-3-16-148410-0",
+                  "titulo": "Cien Años de Soledad",
+                  "autor": "Gabriel Garcia Marquez",
+                  "anioPublicacion": 1967,
+                  "disponible": true
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "get": {
+        "summary": "obtener libros",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "isbn": "978-3-16-148410-0",
+                    "titulo": "Cien Años de Soledad",
+                    "autor": "Gabriel Garcia Marquez",
+                    "anioPublicacion": 1967,
+                    "disponible": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/libros/1": {
+      "get": {
+        "summary": "libro por id",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "id": 1,
+                  "isbn": "978-3-16-148410-0",
+                  "titulo": "Cien Años de Soledad",
+                  "autor": "Gabriel Garcia Marquez",
+                  "anioPublicacion": 1967,
+                  "disponible": true
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/libros/buscar": {
+      "get": {
+        "summary": "buscar por nombre y año",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "autor",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "Gabriel Garcia Marquez",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "anio",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "1967",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    }
+  },
+  "components": {
+    "schemas": {},
+    "responses": {},
+    "securitySchemes": {}
+  },
+  "servers": [],
+  "security": []
+}
